@@ -1,13 +1,12 @@
 from abc import ABC, abstractmethod
 
 
-# Inheritance: Book and Member inherit from LibraryItem
 class LibraryItem(ABC):
     def __init__(self, item_id, name):
         self._id = item_id
         self._name = name
 
-    # Abstraction: child classes must provide their own show_info() method
+   
     @abstractmethod
     def show_info(self):
         pass
@@ -17,7 +16,6 @@ class Book(LibraryItem):
     def __init__(self, book_id, title, author):
         super().__init__(book_id, title)
         self.author = author
-        # Encapsulation: private attribute protects issue state
         self.__is_issued = False
 
     @property
@@ -41,7 +39,6 @@ class Book(LibraryItem):
 class Member(LibraryItem):
     def __init__(self, member_id, name):
         super().__init__(member_id, name)
-        # Encapsulation: private list stores borrowed books safely
         self.__issued_books = []
 
     def borrow_book(self, book):
@@ -57,7 +54,6 @@ class Member(LibraryItem):
 
 class Library:
     def __init__(self):
-        # Encapsulation: internal data is hidden from outside
         self.__books = {}
         self.__members = {}
 
@@ -127,7 +123,7 @@ def main():
     library = Library()
 
     while True:
-        print("\n===== LIBRARY MENU =====")
+        print("\n LIBRARY MENU ")
         print("1. Add Book")
         print("2. Register Member")
         print("3. Issue Book")
